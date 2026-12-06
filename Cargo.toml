@@ -1,0 +1,22 @@
+[package]
+name = "binshield"
+description = "Audits a binary's exploit mitigations and weighs hardening against performance."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+repository = "https://github.com/guy-with-a-why/binshield"
+keywords = ["elf", "hardening", "mitigations", "security", "audit"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+bloatviz_bloaty = { git = "https://github.com/guy-with-a-why/BloatViz", rev = "bc67d6834e7519e2e248950e488ebe0a1f9b3735", version = "2.0.0" }
+bpaf = { version = "0.9.20", features = ["derive"] }
+object = { version = "0.41.0", default-features = false, features = ["read_core", "elf", "std"] }
+thiserror = "2.0.17"
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
